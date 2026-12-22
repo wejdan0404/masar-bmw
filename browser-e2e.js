@@ -389,7 +389,7 @@ const course=JSON.parse(fs.readFileSync(__dirname+'/data/course.json','utf8'));
   console.log('PASS Chromium: mobile learning studio avoids horizontal scrolling');
   const heroMobile=await page.locator('.m-hero').evaluate(el=>{
     const copy=el.querySelector('.m-hero-copy').getBoundingClientRect(),
-      img=el.querySelector('.hero-car-image'),frame=img.getBoundingClientRect();
+      img=el.querySelector('.hero-car-image'),frame=el.querySelector('picture').getBoundingClientRect(); // the picture box crops the road above the car
     return {copyWidth:copy.width,imageWidth:frame.width,imageHeight:frame.height,
       imageTop:frame.top,copyBottom:copy.bottom,loaded:img.naturalWidth>0,
       overflow:document.documentElement.scrollWidth-innerWidth};

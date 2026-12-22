@@ -310,7 +310,8 @@ html[data-theme="light"] .m-star-day.earned .m-star{background-image:url(./ui/st
 #app .m-fold-box .deep-guide-content summary{min-height:44px;padding:10px 0;border:0;background:none;color:var(--m-tx);font-weight:600;cursor:pointer}
 #app .m-lhead-acts .studio-timer-opener{border:0!important;background:none!important;color:var(--m-tx)!important;font-size:15px}
 #app .m-side-card .chip{padding:3px 12px;border:1px solid var(--m-ln2)!important;border-radius:99px;background:none!important;color:var(--m-tx)!important;font-size:13px}
-#app .feedback-source{margin-top:4px!important;border:0!important}
+#app .feedback-source{margin-top:4px!important;border:0!important;color:var(--m-mu)!important}
+#app details.m-fold>summary:after,#app details.m-fold>summary:before{display:none!important;content:none!important}
 #app .feedback-source span{display:inline!important;color:inherit!important;opacity:1}
 
 /* ---------- quiz */
@@ -382,6 +383,10 @@ html[data-theme="light"] .m-star-day.earned .m-star{background-image:url(./ui/st
 #app .week-hero{background:var(--m-pan)!important;border:1px solid var(--m-ln);box-shadow:none}
 #app .week-hero :is(h1,p,.rounded-num){color:var(--m-tx)!important}#app .week-hero .rounded-num{background:var(--m-pan2)!important;border-color:var(--m-ln2)!important}
 #app .video-player{background:#141414!important}#app .video-load{color:#fff}
+#app .search{border:1.5px solid var(--m-edge)!important;border-radius:14px;background:var(--m-pan2)!important}#app .search input{background:none!important;border:0!important}
+#app .visual-index-media{background:var(--m-pan)!important;padding:14px 0 0}#app .visual-index-media .m-scene{margin:0}
+#app .flashcard .m-obj{width:150px;height:132px;object-fit:cover}#app .flashcard .m-grey{filter:grayscale(1)}
+#app .week-index{font-style:normal}
 /* the printable sheet is paper: always dark on white */
 #app .paper-sheet{--m-tx:#171717;--m-mu:#555;--m-pan:#fff;--m-pan2:#f2f2f2;--m-ln:#dcdcdc;--ink:#171717;--muted:#555;--text:#171717;--bmw-text:#171717;--bmw-muted:#555;--bmw-panel:#fff;--bmw-panel-2:#f6f6f6;--bmw-border:#dcdcdc;color:#171717}
 #app .paper-sheet :is(strong,span,p,li,h1,h2){color:#171717!important}#app .paper-item{background:#f6f6f6!important}

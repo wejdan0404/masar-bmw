@@ -23,8 +23,8 @@ function audit(){
   const name=(el.tagName.toLowerCase()+'.'+[...el.classList].slice(0,2).join('.')+' < '+(el.parentElement.className||el.parentElement.tagName).toString().split(' ').slice(0,2).join('.')).slice(0,90);
   if((b.right>W+2||b.left<-2)&&!el.closest('.sidebar'))wide.add(name+' '+Math.round(b.left)+'..'+Math.round(b.right));
   const size=parseFloat(cs.fontSize);if(size<12)small.set(name,size);
-  let bg=null,op=1;for(let n=el;n;n=n.parentElement){const s=getComputedStyle(n);op*=Number(s.opacity);if(bg)continue;if(s.backgroundImage!=='none'&&!/m-hero/.test(n.className)){const g=s.backgroundImage.match(/rgba?\([^)]+\)/g);if(g&&rgb(g[0]).length<4)bg=rgb(g[0])}else{const c=rgb(s.backgroundColor);if(c.length<4||c[3]>.9)bg=c}}
-  if(el.closest('.m-hero'))bg=[24,24,24];bg=bg||[255,255,255];
+  let bg=null,op=1;for(let n=el;n;n=n.parentElement){const s=getComputedStyle(n);op*=Number(s.opacity);if(bg)continue;if(n.classList.contains('m-hero')){bg=[24,24,24];continue}if(s.backgroundImage!=='none'&&!/m-hero/.test(n.className)){const g=s.backgroundImage.match(/rgba?\([^)]+\)/g);if(g&&rgb(g[0]).length<4)bg=rgb(g[0])}else{const c=rgb(s.backgroundColor);if(c.length<4||c[3]>.9)bg=c}}
+  bg=bg||[255,255,255];
   let fg=rgb(cs.webkitTextFillColor||cs.color);if(op<1||fg[3]<1){const k=op*(fg[3]??1);fg=fg.slice(0,3).map((x,i)=>x*k+bg[i]*(1-k))}
   const a=lum(fg),c=lum(bg),ratio=(Math.max(a,c)+.05)/(Math.min(a,c)+.05),big=size>=24||(size>=18.6&&Number(cs.fontWeight)>=700);
   if(ratio<(big?3:4.5)&&!el.closest(':disabled')){const o=low.get(name);if(!o||o[0]>ratio)low.set(name,[+ratio.toFixed(2),t.slice(0,30)])}

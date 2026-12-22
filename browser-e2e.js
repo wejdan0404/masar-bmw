@@ -20,23 +20,23 @@ const course=JSON.parse(fs.readFileSync(__dirname+'/data/course.json','utf8'));
   await page.locator('#app h1').first().waitFor({timeout:10000});assert((await page.locator('#app h1').first().innerText()).includes('مسارك لتعلّم القيادة'),'Home hero heading is missing');
   assert.match(await page.title(),/مِسار/);
   assert.equal(await page.locator('.hero-brooch-art,.brooch-svg,.hero-porsche-scene').count(),0,'Old jewelry/Porsche artwork must not return');
-  assert.equal(await page.locator('.hero-premium img.hero-car-image').count(),1,
-    'The user-selected transparent BMW image should be displayed');
-  assert.match(await page.locator('.hero-car-image').getAttribute('src'),/assets\/masar-bmw-selected\.webp/);
+  assert.equal(await page.locator('.m-hero img.hero-car-image').count(),1,
+    'The user-selected car should be displayed on the drawn road');
+  assert.match(await page.locator('.hero-car-image').getAttribute('src'),/assets\/ui\/hero\.webp/);
   await page.locator('.hero-car-image').evaluate(img=>img.decode());
   assert(await page.locator('.hero-car-image').evaluate(img=>img.naturalWidth>=700),
     'User image must load from GitHub-hosted optimized asset');
   assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),'dark','New visitors start in BMW dark mode');
   assert.equal(await page.locator('[data-action="theme-toggle"]').count(),1,'Theme switch exists in the top bar');
-  const darkCard=await page.locator('.stats-bento .stat').first().evaluate(el=>getComputedStyle(el).backgroundColor);
+  const darkCard=await page.locator('.m-task').first().evaluate(el=>getComputedStyle(el).backgroundColor);
   await assertNeutralUI('dark');
   assert.notEqual(darkCard,'rgb(255, 255, 255)','Dark theme cards should not be white');
   await page.locator('[data-action="theme-toggle"]').click();
   assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),'light','Theme switch activates light mode');
   const lightPalette=await page.evaluate(()=>{
-    const sidebar=document.querySelector('.sidebar'),link=sidebar?.querySelector('.sidebar-group-links a'),hero=document.querySelector('.hero-premium .hero-copy h1');
+    const sidebar=document.querySelector('.sidebar'),link=sidebar?.querySelector('.sidebar-group-links a:not(.active)'),hero=document.querySelector('.m-hero h1');
     return {sidebar:sidebar&&getComputedStyle(sidebar).backgroundColor,link:link&&getComputedStyle(link).color,
-      hero:hero&&getComputedStyle(hero).color,kicker:document.querySelector('.hero-kicker')?.textContent||''};
+      hero:hero&&getComputedStyle(hero).color,kicker:document.querySelector('.m-hero-kick')?.textContent||''};
   });
   assert.equal(lightPalette.sidebar,'rgb(255, 255, 255)','Light sidebar must use a readable white surface');
   assert.notEqual(lightPalette.link,'rgb(255, 255, 255)','Light sidebar links cannot remain white on white');
@@ -54,9 +54,9 @@ const course=JSON.parse(fs.readFileSync(__dirname+'/data/course.json','utf8'));
   async function assertNeutralUI(mode) {
     const values=await page.evaluate(()=>{
       const selectors=['body','.sidebar','.sidebar .logo-icon','.sidebar .sidebar-group-title',
-        '.sidebar .sidebar-group-links a','.topbar','.hero.hero-premium',
-        '.hero-premium h1','.hero-premium p','.hero-premium .btn-primary',
-        '.hero-premium .btn-ghost','.stat','.stat-label','.card'];
+        '.sidebar .sidebar-group-links a','.topbar','.m-hero',
+        '.m-hero h1','.m-hero p','.m-hero .m-pri',
+        '.m-hero .m-link','.m-pan','.m-task','.m-step','.m-star-day','.m-cell','.m-btn'];
       const result=[];
       for(const selector of selectors){
         const el=document.querySelector(selector);if(!el)continue;
@@ -76,7 +76,7 @@ const course=JSON.parse(fs.readFileSync(__dirname+'/data/course.json','utf8'));
     console.log('PASS Chromium: monochrome '+mode+' palette across '+values.length+' UI components');
   }
   await assertNeutralUI('light');
-  const lightCard=await page.locator('.stats-bento .stat').first().evaluate(el=>getComputedStyle(el).backgroundColor);
+  const lightCard=await page.locator('.m-task').first().evaluate(el=>getComputedStyle(el).backgroundColor);
   assert.notEqual(darkCard,lightCard,'Card surfaces must change with theme');
 
   // Survey actual computed colours across real pages, not only the theme toggle.
@@ -86,8 +86,8 @@ const course=JSON.parse(fs.readFileSync(__dirname+'/data/course.json','utf8'));
     const audit=await page.evaluate(()=>{
       const selectors=['.sidebar','.sidebar .logo strong','.sidebar .sidebar-group-title',
         '.sidebar .sidebar-group-links a','.sidebar .mini-progress','.topbar','.topbar .crumb',
-        '.page-title','.hero-premium','.hero-premium h1','.hero-premium p',
-        '.hero-premium .btn-ghost','.stat','.stat-label','.card','.card h3',
+        '.page-title','.m-h1','.m-lead','.m-pan h2','.m-pan p','.m-pan .m-mu','.m-step small','.m-task small','.m-stop small','.m-week-plate','.m-rail-step.now','.m-opt','.m-warns p',
+        '.card','.card h3',
         '.lesson-body','.lesson-body p','.hub-question','.hub-question p',
         '.source-chapter','.source-chapter summary','.studio-lesson-tools','.week-card',
         '.week-card h3','.settings-card','.theme-setting','.theme-setting p'];
@@ -112,7 +112,7 @@ const course=JSON.parse(fs.readFileSync(__dirname+'/data/course.json','utf8'));
 
     const requiredSelectors=['.sidebar .logo strong','.sidebar .sidebar-group-title',
       '.sidebar .sidebar-group-links a','.topbar .crumb','.page-title',
-      '.hero-premium h1','.hero-premium p','.stat-label','.card h3',
+      '.m-h1','.m-lead','.m-pan h2','.m-pan p','.m-pan .m-mu','.m-step small','.m-task small','.m-stop small','.m-week-plate','.m-rail-step.now','.m-opt','.m-warns p','.card h3',
       '.lesson-body p','.source-chapter summary','.week-card h3','.theme-setting p'];
     const toRGB=v=>v?.startsWith('rgb(')?v.slice(4,-1).split(',').map(n=>Number(n.trim())):null;
     const luminance=rgb=>rgb.map(c=>{const n=c/255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4;})
@@ -146,16 +146,13 @@ const course=JSON.parse(fs.readFileSync(__dirname+'/data/course.json','utf8'));
   assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),'dark','Dark preference persists');
   await page.goto(base+'#/home',{waitUntil:'domcontentloaded'});
   console.log('PASS Chromium: user-selected BMW hero image and dark/light themes persist');
-  const heroDesktop=await page.locator('.hero-premium').evaluate(el=>{
-    const frame=el.getBoundingClientRect(),copy=el.querySelector('.hero-copy')?.getBoundingClientRect(),
-      img=el.querySelector('.hero-car-image'),ir=img?.getBoundingClientRect();
-    return {width:frame.width,copyWidth:copy?.width||0,imageWidth:ir?.width||0,
-      loaded:!!img?.naturalWidth,overlap:copy&&ir?Math.max(0,Math.min(copy.right,ir.right)-Math.max(copy.left,ir.left)):0};
+  const heroDesktop=await page.locator('.m-hero').evaluate(el=>{
+    const frame=el.getBoundingClientRect(),copy=el.querySelector('.m-hero-copy').getBoundingClientRect(),img=el.querySelector('.hero-car-image');
+    return {width:frame.width,copyWidth:copy.width,copyStart:(copy.left-frame.left)/frame.width,imageWidth:img.getBoundingClientRect().width,loaded:!!img.naturalWidth};
   });
   assert(heroDesktop.loaded,'User-selected car must load on desktop');
   assert(heroDesktop.copyWidth>=300,'Headline needs readable desktop column: '+JSON.stringify(heroDesktop));
-  assert(heroDesktop.imageWidth>=200,'Car photo needs a visible desktop panel: '+JSON.stringify(heroDesktop));
-  assert(heroDesktop.overlap<30,'Car should not cover headline on desktop: '+JSON.stringify(heroDesktop));
+  assert(heroDesktop.copyStart>=.48,'Headline must stay on the empty half of the road picture: '+JSON.stringify(heroDesktop));
   console.log('PASS Chromium: BMW image and title occupy separate desktop columns');
 
   assert.equal(await page.locator('.studio-session').count(),0,'Home must not show a timer card');
@@ -202,24 +199,27 @@ const course=JSON.parse(fs.readFileSync(__dirname+'/data/course.json','utf8'));
   assert.match(await page.locator('.study-video .video-player iframe').first().getAttribute('src'),/start=135/,'Video should open at saved time');
   console.log('PASS Chromium: timestamped video notes');
   await page.goto(base+'#/home',{waitUntil:'domcontentloaded'});
-  await page.locator('.study-command-grid .study-today-item').first().waitFor();
-  assert.equal(await page.locator('.study-today-item').count(),4,'Daily learning studio needs four clear steps');
-  assert.equal(await page.locator('.adaptive-task').count(),3,'Home should build a three-part adaptive study session');
-  assert((await page.locator('.adaptive-plan').innerText()).includes('وش تذاكرين الآن؟'),'Adaptive plan heading is missing');
-  assert.equal(await page.locator('.hero-status-strip > span').count(),4,'Automotive hero should expose four study status metrics');
+  await page.locator('.m-steps .m-step').first().waitFor();
+  assert.equal(await page.locator('.m-steps .m-step').count(),4,'Daily learning studio needs four clear steps');
+  assert.equal(await page.locator('.m-tasks:not(.m-practice) .m-task').count(),3,'Home should build a three-part adaptive study session');
+  assert((await page.locator('#plan-title').innerText()).includes('وش تذاكرين الآن؟'),'Adaptive plan heading is missing');
+  assert.equal(await page.locator('.m-tally .m-cell').count(),48,'Home should show all 48 lessons as one strip');
   await page.locator('[data-action="study-star"]').click();
   await page.reload({waitUntil:'domcontentloaded'});
   assert((await page.locator('[data-action="study-star"]').innerText()).includes('إلغاء نجمة اليوم'),'Daily study star did not persist after reload');
   await page.locator('[data-action="study-star"]').click();
   console.log('PASS Chromium: daily learning studio and optional stars persist');
+  const openFold=async id=>{if(!await page.locator('#'+id).evaluate(el=>el.open))await page.locator('#'+id+' > summary').click()};
   // Start from a beginner's menu: a menu group must expose its contents.
   await page.goto(base+'#/weeks',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('.learning-phase').count(),4,'Educational phase grouping is incomplete');
   await page.locator('.sidebar-nav-group').first().locator('summary').click();
   assert((await page.locator('.sidebar-nav-group').first().getAttribute('open'))!==null,'Menu category accordion did not expand');
   await page.goto(base+'#/lesson/1',{waitUntil:'domcontentloaded'});
+  await openFold('coach-activity');
   await page.locator('textarea[data-activity-note="ACT-001"]').waitFor();
   await page.locator('.lesson-journey').waitFor();
+  await openFold('active-recall');
   await page.locator('.lesson-recall').waitFor();
   await page.locator('[data-action="focus-mode"]').click();
   assert((await page.locator('#app').getAttribute('class')||'').includes('focus-mode'),'Focus mode class was not activated');
@@ -227,7 +227,8 @@ const course=JSON.parse(fs.readFileSync(__dirname+'/data/course.json','utf8'));
   await page.reload({waitUntil:'domcontentloaded'});
   assert((await page.locator('#app').getAttribute('class')||'').includes('focus-mode'),'Focus mode preference did not persist after reload');
   await page.locator('[data-action="focus-mode"]').click();
-  assert.equal(await page.locator('.lesson-recall-prompts > div').count(),3,'Every lesson needs three retrieval prompts');
+  await openFold('active-recall');
+  assert.equal(await page.locator('.lesson-recall-prompts > li').count(),3,'Every lesson needs three retrieval prompts');
   await page.locator('.lesson-recall-answer summary').click();
   assert((await page.locator('.lesson-recall-answer').innerText()).includes('جربت من الذاكرة'),'Retrieval answer reveal is missing');
   await page.locator('[data-action="study-read"]').click();
@@ -238,6 +239,7 @@ const course=JSON.parse(fs.readFileSync(__dirname+'/data/course.json','utf8'));
   // First-time learner flow: the reference should expand in the same lesson, not open a new tab.
   const chapters=page.locator('.source-chapter');
   assert((await chapters.count())>=1,'A beginner must find a linked source inside the lesson');
+  await openFold('source-reading');
   await chapters.first().locator('summary').click();
   assert(await chapters.first().locator('.source-chapter-inner').isVisible(),'Book chapter summary does not expand');
   assert((await chapters.first().locator('.source-honesty').innerText()).includes('ليس نسخًا حرفيًا'),'The book paraphrase is not labeled');
@@ -247,10 +249,12 @@ const course=JSON.parse(fs.readFileSync(__dirname+'/data/course.json','utf8'));
   assert((await chapters.first().locator('.source-page-summary').innerText()).includes('ليس صورة أو نسخًا حرفيًا'),'Source summary must clearly distinguish Masar explanation from the original page');
   console.log('PASS Chromium: lesson references open inside Masar without a manual upload');
 
+  await openFold('coach-activity');
   await page.locator('textarea[data-activity-note="ACT-001"]').fill('اختبار حفظ Chromium: لاحظت الفرامل والحزام');
   await page.locator('input[data-activity-check="ACT-001"]').check();
   await page.waitForTimeout(800);
   await page.reload({waitUntil:'domcontentloaded'});
+  await openFold('coach-activity');
   await page.locator('textarea[data-activity-note="ACT-001"]').waitFor();
   assert.equal(await page.locator('textarea[data-activity-note="ACT-001"]').inputValue(),'اختبار حفظ Chromium: لاحظت الفرامل والحزام');
   assert.equal(await page.locator('input[data-activity-check="ACT-001"]').isChecked(),true);
@@ -263,6 +267,7 @@ const course=JSON.parse(fs.readFileSync(__dirname+'/data/course.json','utf8'));
   await page.goto(base+'#/lesson/8',{waitUntil:'domcontentloaded'});
   await page.getByText('موثق رسميًا في نطاق محدد').first().waitFor();
   assert((await page.locator('.lesson-verification').innerText()).includes('وجوب التوقف التام عند علامة قف'),'Official verification scope should be visible');
+  await openFold('practice-extra');
   await page.locator('#practice-extra [data-action="hub-answer"]').first().click();
   await page.locator('#practice-extra .feedback').waitFor();
   assert((await page.locator('#practice-extra .feedback-reason').innerText()).trim().length>8,'Extra review question must explain its answer');
@@ -375,16 +380,16 @@ const course=JSON.parse(fs.readFileSync(__dirname+'/data/course.json','utf8'));
   await page.setViewportSize({width:390,height:844});
   assert(await page.locator('[data-action="theme-toggle"]').isVisible(),'Theme switch must remain available on mobile');
   await page.goto(base+'#/home',{waitUntil:'domcontentloaded'});
-  await page.locator('.study-command-grid').waitFor();
+  await page.locator('.m-steps').waitFor();
   await page.locator('.mobile-dock').waitFor();
   assert.equal(await page.locator('.mobile-dock a').count(),5,'Mobile dock should expose five primary study routes');
   assert.equal(await page.locator('.mobile-dock').evaluate(el=>getComputedStyle(el).display),'grid','Mobile dock should be visible at 390px');
   const homeSizes=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
   assert(homeSizes.scroll<=homeSizes.width+8,'Mobile learning studio horizontal overflow: '+JSON.stringify(homeSizes));
   console.log('PASS Chromium: mobile learning studio avoids horizontal scrolling');
-  const heroMobile=await page.locator('.hero-premium').evaluate(el=>{
-    const copy=el.querySelector('.hero-copy').getBoundingClientRect(),
-      img=el.querySelector('.hero-car-image'),frame=img.getBoundingClientRect();
+  const heroMobile=await page.locator('.m-hero').evaluate(el=>{
+    const copy=el.querySelector('.m-hero-copy').getBoundingClientRect(),
+      img=el.querySelector('.hero-car-image'),frame=el.querySelector('picture').getBoundingClientRect(); // the picture box crops the road above the car
     return {copyWidth:copy.width,imageWidth:frame.width,imageHeight:frame.height,
       imageTop:frame.top,copyBottom:copy.bottom,loaded:img.naturalWidth>0,
       overflow:document.documentElement.scrollWidth-innerWidth};
@@ -406,6 +411,7 @@ const course=JSON.parse(fs.readFileSync(__dirname+'/data/course.json','utf8'));
   const mediaWidth=await page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
   assert(mediaWidth.scroll<=mediaWidth.viewport+8,'Mobile videos overflow horizontally: '+JSON.stringify(mediaWidth));
   await page.goto(base+'#/lesson/1',{waitUntil:'domcontentloaded'});
+  await openFold('source-reading');
   await page.locator('.source-chapter').first().locator('summary').click();
   const readingWidth=await page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
   assert(readingWidth.scroll<=readingWidth.viewport+8,'Mobile textbook accordion overflows horizontally: '+JSON.stringify(readingWidth));

@@ -30,6 +30,7 @@ jobs:
           node --check traffic-signs.js
           node --check study-hub.js
           node --check visuals.js
+          node --check masar-ui.js
           node --check db/indexeddb.js
           node --check smoke-test.js
           node --check validate-dataset.js

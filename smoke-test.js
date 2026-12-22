@@ -119,7 +119,7 @@ if(!saved['masar-driving-v1'].includes('لاحظت الفرامل والحزام
 documentHandlers.change({target:{id:'',dataset:{activityCheck:'ACT-001'},checked:true}});
 if(!saved['masar-driving-v1'].includes('"ACT-001":true'))throw Error('Exercise completion not saved');
 context.location.hash='#/review';windowHandlers.hashchange();
-if(!element('app').innerHTML.includes('خطتي لمراجعة أخطائي')||!element('app').innerHTML.includes('1 / 48'))throw Error('Spaced-review dashboard not loading activity completion');
+if(!element('app').innerHTML.includes('خطتي لمراجعة أخطائي')||!element('app').innerHTML.includes('1 من 48'))throw Error('Spaced-review dashboard not loading activity completion');
 if(!element('app').innerHTML.includes('راجعي الآن'))throw Error('Review list did not render');
 context.location.hash='#/mock-exam';windowHandlers.hashchange();
 if(!element('app').innerHTML.includes('محاكاة اختبار نظري'))throw Error('Mock exam page missing');

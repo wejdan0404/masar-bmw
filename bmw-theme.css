@@ -131,10 +131,10 @@ body,html body{
 .mobile-dock a.active{background:var(--bmw-pill)!important;color:var(--bmw-accent)!important}
 .theme-toggle{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;min-height:42px;border-radius:11px;white-space:nowrap;line-height:1.2}
 .theme-toggle .theme-symbol{font-size:16px;line-height:1}
-.theme-toggle strong{font-size:11px;font-weight:800}
+.theme-toggle strong{font-size:13px;font-weight:800}
 .theme-setting{padding:18px 20px;margin:0 0 17px;border:1px solid var(--bmw-border);border-radius:16px;background:var(--bmw-panel);box-shadow:var(--elev-1)}
 .theme-setting h3{margin:0 0 4px}
-.theme-setting p{color:var(--bmw-muted);font-size:12px;margin:0 0 12px}
+.theme-setting p{color:var(--bmw-muted);font-size:13px;margin:0 0 12px}
 .theme-setting-actions{display:flex;flex-wrap:wrap;gap:8px}
 .theme-setting-actions button{padding:10px 16px;min-height:44px;border-radius:10px;border:1px solid var(--bmw-border);background:var(--bmw-panel-2);color:var(--bmw-text);font-weight:800}
 .theme-setting-actions button[aria-pressed="true"]{border-color:var(--bmw-accent);background:var(--bmw-pill);color:var(--bmw-accent)}
@@ -158,7 +158,7 @@ body,html body{
 .bmw-scene-glow{position:absolute;inset:13% -8%;background:radial-gradient(ellipse at 45% 60%,rgba(90,90,90,.24),transparent 68%);filter:blur(20px)}
 .bmw-silhouette{position:absolute;left:0;bottom:12%;width:112%;height:auto;max-height:93%;filter:drop-shadow(0 14px 20px rgba(0,0,0,.40));opacity:.92}
 .bmw-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% 52%;filter:saturate(.48) contrast(1.11) brightness(.84);-webkit-mask-image:linear-gradient(to right,#000000 0%,#000000 60%,transparent 100%);mask-image:linear-gradient(to right,#000000 0%,#000000 60%,transparent 100%)}
-.bmw-scene-caption{position:absolute;bottom:8%;left:14%;color:#d1d1d1;font:700 10px/1.5 Arial,sans-serif;letter-spacing:.15em}
+.bmw-scene-caption{position:absolute;bottom:8%;left:14%;color:#d1d1d1;font:700 13px/1.5 Arial,sans-serif;letter-spacing:.15em}
 html[data-theme="light"] .hero.hero-premium{
  background:radial-gradient(ellipse 590px 330px at 7% 48%,rgba(127,127,127,.12),transparent 77%),
  linear-gradient(110deg,#f8f8f8,#e9e9e9 68%,#f4f4f4 100%)!important;
@@ -243,7 +243,7 @@ body{font-size:15px;line-height:1.75;letter-spacing:0}
 .app-main{margin-right:248px}
 .sidebar .logo{margin-bottom:25px;padding:0 14px}
 .sidebar .logo strong{letter-spacing:0}
-.sidebar .side-label{font-size:11px;letter-spacing:.02em;margin:17px 14px 7px;color:var(--bmw-muted)}
+.sidebar .side-label{font-size:13px;letter-spacing:.02em;margin:17px 14px 7px;color:var(--bmw-muted)}
 .sidebar .nav{gap:3px}
 .sidebar .nav a{min-height:43px;border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.5;background:transparent;border:1px solid transparent;color:var(--bmw-muted)}
 .sidebar .nav a:hover{background:var(--bmw-panel-2);color:var(--bmw-text)}
@@ -252,7 +252,7 @@ body{font-size:15px;line-height:1.75;letter-spacing:0}
 .sidebar .mini-progress{background:var(--bmw-panel-2);border-color:var(--bmw-border);padding:16px}
 .topbar{height:70px;border-color:var(--bmw-border);background:var(--bmw-bg);padding-inline:clamp(18px,3.4vw,46px)}
 .page-title{font-size:clamp(26px,2.8vw,38px);letter-spacing:0;line-height:1.45}
-.eyebrow{letter-spacing:.04em;color:var(--bmw-accent);font-size:12px}
+.eyebrow{letter-spacing:.04em;color:var(--bmw-accent);font-size:13px}
 .hero.hero-premium{min-height:355px;padding:clamp(25px,3.4vw,46px);border-radius:20px;background:linear-gradient(110deg,#181818,#2a2a2a)!important;border:1px solid #464646;box-shadow:none!important;isolation:isolate}
 .hero.hero-premium:before,.hero.hero-premium:after{opacity:.3;pointer-events:none}
 .hero-premium .hero-copy{max-width:52%;flex:0 1 52%}
@@ -286,11 +286,11 @@ body{font-size:15px;line-height:1.75;letter-spacing:0}
 
 /* MASAR editorial refinement v2 — simplify the actual study-first homepage */
 .hero-premium .hero-topline{display:flex;align-items:center;margin-bottom:15px;gap:12px}
-.hero-premium .hero-kicker{font-size:12px;color:#d9d9d9;letter-spacing:0;font-weight:700}
+.hero-premium .hero-kicker{font-size:13px;color:#d9d9d9;letter-spacing:0;font-weight:700}
 .hero-premium .hero-edition{display:none!important}
 .hero-premium .hero-status-strip{display:none!important}
 .hero-premium .hero-copy{padding-block:9px}
-.hero-premium .resume-location{display:block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:9px;padding:7px 12px;font-size:12px;color:#f1f1f1}
+.hero-premium .resume-location{display:block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:9px;padding:7px 12px;font-size:13px;color:#f1f1f1}
 .hero-premium .hero-actions{margin-top:19px;gap:10px}
 .hero-premium .btn-ghost{border:1px solid rgba(234,234,234,.45);background:rgba(255,255,255,.06);color:#f7f7f7;min-height:43px}
 .hero-premium .btn-ghost:hover{background:rgba(255,255,255,.13)}
@@ -298,7 +298,7 @@ body{font-size:15px;line-height:1.75;letter-spacing:0}
 .hero-premium .hero-copy h1 span{color:#e2e2e2}
 .stats.stats-bento{margin-top:18px;margin-bottom:22px}
 .stats.stats-bento .stat{min-height:110px}
-.home-section-head .eyebrow{font-size:11px;letter-spacing:0}
+.home-section-head .eyebrow{font-size:13px;letter-spacing:0}
 .study-command-grid{gap:14px}
 html[data-theme="light"] .sidebar{background:#ffffff!important}
 html[data-theme="light"] .sidebar .nav a{color:#616161}
@@ -393,9 +393,9 @@ html[data-theme="light"] .hero-bmw-scene .bmw-hero-photo{filter:brightness(1.08)
   font-weight:750;min-height:38px;padding:7px 10px!important;line-height:1.5
 }
 .sidebar .sidebar-group-links a{font-size:13px!important;min-height:43px;box-shadow:none!important}
-.sidebar .side-label{font-size:12px!important;letter-spacing:0!important;line-height:1.7;margin-bottom:16px}
-.sidebar .logo small{letter-spacing:.08em;font-size:10px}
-.sidebar .mini-progress small{font-size:12px!important;line-height:1.7}
+.sidebar .side-label{font-size:13px!important;letter-spacing:0!important;line-height:1.7;margin-bottom:16px}
+.sidebar .logo small{letter-spacing:.08em;font-size:13px}
+.sidebar .mini-progress small{font-size:13px!important;line-height:1.7}
 html[data-theme="light"] .sidebar .sidebar-nav-group{border-bottom-color:#e5e5e5!important}
 html[data-theme="light"] .sidebar .sidebar-group-title,
 html[data-theme="light"] .sidebar .sidebar-nav-group[open]>.sidebar-group-title{color:#575757!important}
@@ -417,10 +417,10 @@ html[data-theme="light"] .masar-library-cover{border-color:#676767!important;bor
  font-size:14px!important;line-height:1.95!important
 }
 :where(.source-summary-lesson p,.source-library-summary span,.source-inline-info,.hub-filename,.lesson-main small){
- font-size:12px;line-height:1.8
+ font-size:13px;line-height:1.8
 }
 :where(.section-head p,.sub,.card>p,.week-card p){font-size:13px!important;line-height:1.85}
-:where(.stat-label,.bento-overline,.source-role span){font-size:12px!important;letter-spacing:0!important}
+:where(.stat-label,.bento-overline,.source-role span){font-size:13px!important;letter-spacing:0!important}
 .study-command-grid{align-items:start}
 html[data-theme="light"] .sidebar .sidebar-group-links a.active{color:#3c3c3c!important}
 html[data-theme="light"] .sidebar .logo strong{color:#303030!important}

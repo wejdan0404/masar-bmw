@@ -34,7 +34,7 @@ const course=JSON.parse(fs.readFileSync(__dirname+'/data/course.json','utf8'));
   await page.locator('[data-action="theme-toggle"]').click();
   assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),'light','Theme switch activates light mode');
   const lightPalette=await page.evaluate(()=>{
-    const sidebar=document.querySelector('.sidebar'),link=sidebar?.querySelector('.sidebar-group-links a'),hero=hero=document.querySelector('.m-hero h1');
+    const sidebar=document.querySelector('.sidebar'),link=sidebar?.querySelector('.sidebar-group-links a'),hero=document.querySelector('.m-hero h1');
     return {sidebar:sidebar&&getComputedStyle(sidebar).backgroundColor,link:link&&getComputedStyle(link).color,
       hero:hero&&getComputedStyle(hero).color,kicker:document.querySelector('.m-hero-kick')?.textContent||''};
   });

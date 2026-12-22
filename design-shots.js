@@ -49,6 +49,5 @@ function audit(){
  await Promise.all([1,2,3,4].map(work));await browser.close();
  fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,1));
  for(const [k,v] of Object.entries(report))if(v.failed||v.errors.length||v.low.length||v.wide.length||v.scroll>2||v.broken.length)console.log(k,JSON.stringify({f:v.failed,e:v.errors,s:v.scroll,b:v.broken,low:v.low.length,wide:v.wide.length}));
- if(process.env.SHOTS_LOG){console.log('REPORT '+JSON.stringify(Object.fromEntries(Object.entries(report).map(([k,v])=>[k,[v.low,v.wide,v.small,v.tiny,v.errors,v.failed]]))));const want=new RegExp(process.env.SHOTS_LOG);for(const f of fs.readdirSync(out))if(f.endsWith('.jpg')&&want.test(f)){const b=fs.readFileSync(out+'/'+f).toString('base64');console.log('PIC '+f);for(let i=0;i<b.length;i+=6000)console.log('P64 '+b.slice(i,i+6000));console.log('PICEND')}}
  console.log('DONE',Object.keys(report).length,'views');
 })().catch(e=>{console.error(e);process.exit(1)});

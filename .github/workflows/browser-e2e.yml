@@ -17,10 +17,6 @@ on:
       - 'browser-e2e.js'
       - '.github/workflows/browser-e2e.yml'
   workflow_dispatch:
-    inputs:
-      show:
-        description: Pages to print into the log
-        default: ''
 
 jobs:
   chromium:
@@ -43,8 +39,6 @@ jobs:
           node browser-e2e.js
       - name: Pictures and measurements of every page
         if: always()
-        env:
-          SHOTS_LOG: ${{ inputs.show }}
         run: node design-shots.js
       - name: Keep the pictures
         if: always()

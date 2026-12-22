@@ -37,3 +37,13 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/masar-http.log 2>&1 &
           sleep 2
           node browser-e2e.js
+      - name: Pictures and measurements of every page
+        if: always()
+        run: node design-shots.js
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: design-shots
+          path: shots/
+          retention-days: 7

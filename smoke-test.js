@@ -12,7 +12,7 @@ const context={console,Math,Date,Number,String,Array,Set,Object,JSON,URL,Blob,
  window:{scrollTo(){},addEventListener(t,fn){windowHandlers[t]=fn}},
  location:{hash:'#/home'},localStorage:{getItem(k){return saved[k]||null},setItem(k,v){saved[k]=v}},
  setInterval(){return 1},setTimeout(){return 1},clearTimeout(){},confirm(){return true}};
-vm.createContext(context);vm.runInContext(fs.readFileSync(__dirname+'/visuals.js','utf8'),context,{timeout:3000});vm.runInContext(fs.readFileSync(__dirname+'/study-hub.js','utf8'),context,{timeout:3000});vm.runInContext(fs.readFileSync(__dirname+'/traffic-signs.js','utf8'),context,{timeout:3000});vm.runInContext(fs.readFileSync(__dirname+'/study-coach.js','utf8'),context,{timeout:3000});
+vm.createContext(context);vm.runInContext(fs.readFileSync(__dirname+'/masar-ui.js','utf8'),context,{timeout:3000});vm.runInContext(fs.readFileSync(__dirname+'/visuals.js','utf8'),context,{timeout:3000});vm.runInContext(fs.readFileSync(__dirname+'/study-hub.js','utf8'),context,{timeout:3000});vm.runInContext(fs.readFileSync(__dirname+'/traffic-signs.js','utf8'),context,{timeout:3000});vm.runInContext(fs.readFileSync(__dirname+'/study-coach.js','utf8'),context,{timeout:3000});
 for(const g of ['lesson-guides-core.js','lesson-guides-01.js','lesson-guides-02.js','lesson-guides-03.js','lesson-guides-04.js']){
  vm.runInContext(fs.readFileSync(__dirname+'/'+g,'utf8'),context,{timeout:3000});
 }
@@ -37,7 +37,7 @@ clickFilter('all');
 if(!element('app').innerHTML.includes('data-week="16"'))throw Error('All weeks filter failed');
 console.log('PASS interactive catalog filters');
 context.location.hash='#/lesson/19';windowHandlers.hashchange();
-if(!element('app').innerHTML.includes('VISUAL LEARNING')||!element('app').innerHTML.includes('مركبة على مدخل الدوار'))throw Error('Roundabout lesson diagram missing');
+if(!element('app').innerHTML.includes('نفهمها أولًا')||!element('app').innerHTML.includes('assets/ui/roundabout1.webp')||!element('app').innerHTML.includes('الدخول الآمن إلى الدوار'))throw Error('Roundabout lesson diagram missing');
 click({action:'visual-step',visual:'VIS-ROUNDABOUT',step:'2'});
 if(!element('app').innerHTML.includes('المرحلة 3 من 3'))throw Error('Diagram stage interaction failed');
 context.location.hash='#/lesson/14';windowHandlers.hashchange();
@@ -68,7 +68,7 @@ context.location.hash='#/study-guide';windowHandlers.hashchange();if(!element('a
 context.location.hash='#/paper-practice';windowHandlers.hashchange();if(!element('app').innerHTML.includes('اختبار ورقي تجريبي')||!element('app').innerHTML.includes('طباعة نموذج الأسئلة'))throw Error('Printable practice missing');if(!element('app').innerHTML.includes('36 سؤالًا'))throw Error('Printed paper count stale');console.log('PASS study guide and 36-question paper assessment');if(!element('app').innerHTML.includes('paper-visual'))throw Error('Paper practice visuals missing');
 
 context.location.hash='#/lesson/19';windowHandlers.hashchange();
-if(!element('app').innerHTML.includes('المرجع داخل مسار — بدون رفع يدوي')||!element('app').innerHTML.includes('data-action="hub-source-summary"'))throw Error('Self-contained lesson source reading missing');
+if(!element('app').innerHTML.includes('المراجع وصفحات الدرس')||!element('app').innerHTML.includes('data-action="hub-source-summary"'))throw Error('Self-contained lesson source reading missing');
 if(element('app').innerHTML.includes('data-action="hub-pick"'))throw Error('Lesson still asks for manual PDF upload');
 console.log('PASS per-lesson source summaries without manual upload');
 context.location.hash='#/practice-quiz';windowHandlers.hashchange();
@@ -76,7 +76,7 @@ if(!element('app').innerHTML.includes('أخطائي')||!element('app').innerHTML
 console.log('PASS targeted mistakes review, per-question notes, chapter back-links');
 
 context.location.hash='#/traffic-signs';windowHandlers.hashchange();
-if(!element('app').innerHTML.includes('TRAFFIC SIGNS')||!element('app').innerHTML.includes('SG-01'))throw Error('Signs gallery not rendered');
+if(!element('app').innerHTML.includes('إشارات المرور')||!element('app').innerHTML.includes('SG-01'))throw Error('Signs gallery not rendered');
 click({action:'sign-open',id:'SG-01'});
 if(!element('app').innerHTML.includes('توقف كامل')||!element('app').innerHTML.includes('راجعي درسها'))throw Error('Sign detail incomplete');
 click({action:'sign-back'});
@@ -162,7 +162,7 @@ console.log('PASS study indicator distinguishes self-study, repeated answers and
 
 // Learning Studio: visible guidance, progress tracking and soft stars survive a rerender.
 context.location.hash='#/home';windowHandlers.hashchange();
-if(!element('app').innerHTML.includes('study-command-grid')||!element('app').innerHTML.includes('study-today-list')||!element('app').innerHTML.includes('study-star-days'))throw Error('Learning Studio dashboard is missing');
+if(!element('app').innerHTML.includes('m-steps')||!element('app').innerHTML.includes('m-star-days')||!element('app').innerHTML.includes('m-stops'))throw Error('Learning Studio dashboard is missing');
 click({action:'study-star'});
 if(!JSON.parse(saved['masar-driving-v1']).studyStars || Object.values(JSON.parse(saved['masar-driving-v1']).studyStars).filter(Boolean).length!==1)throw Error('Daily study star was not persisted');
 click({action:'study-star'});
@@ -191,3 +191,30 @@ for(const name of ['درب السلامة','النزاوي','كتاب المتد
  if(!libraryHtml.includes(name))throw Error('Personal reference absent from source library: '+name);
 }
 console.log('PASS grouped sidebar and complete seven-book local source index');
+
+// Road design: every lesson keeps all of its parts, and every picture it names is shipped.
+const shipped=new Set(fs.readdirSync(__dirname+'/assets/ui')),named=new Set();
+const collect=()=>{for(const m of element('app').innerHTML.matchAll(/assets\/ui\/([\w-]+\.webp)/g))named.add(m[1])};
+for(let n=1;n<=48;n++){
+ context.location.hash='#/lesson/'+n;windowHandlers.hashchange();collect();
+ const page=element('app').innerHTML,l=course.lessons[n-1];
+ for(const id of ['reading','full-guide','practice','active-recall','coach-activity','lesson-videos','source-reading','notes'])if(!page.includes('id="'+id+'"'))throw Error('Lesson '+n+' lost its section '+id);
+ for(const action of ['study-read','lesson-answer','mark','bookmark','studio-diagnostic','studio-panel-toggle'])if(!page.includes('data-action="'+action+'"'))throw Error('Lesson '+n+' lost its action '+action);
+ for(const text of [l.study_content.introduction,l.study_content.scenario,...l.study_content.key_points])if(!page.includes(text.replace(/&/g,'&amp;').replace(/"/g,'&quot;')))throw Error('Lesson '+n+' lost original text: '+text);
+ if(page.includes('undefined')||page.includes('NaN'))throw Error('Lesson '+n+' shows a broken value');
+}
+for(const v of course.learning_visuals)for(let k=0;k<v.steps.length;k++){
+ context.location.hash='#/lesson/'+Number(v.lesson_ids[0].slice(-3));windowHandlers.hashchange();click({action:'visual-step',visual:v.id,step:String(k)});collect();
+ if(!element('app').innerHTML.includes(v.steps[k].body))throw Error('Scene stage text missing '+v.id+' '+k);
+}
+for(const hash of ['#/home','#/quiz','#/review']){context.location.hash=hash;windowHandlers.hashchange();collect();if(/undefined|NaN/.test(element('app').innerHTML))throw Error('Broken value on '+hash)}
+context.location.hash='#/quiz';windowHandlers.hashchange();click({action:'start-quiz',week:'all'});let shownQuestions=0;
+while(element('app').innerHTML.includes('data-action="test-answer"')){shownQuestions++;click({action:'test-answer',choice:'0'});if(!element('app').innerHTML.includes('feedback-reason'))throw Error('Quiz answer shows no reason');collect();click({action:'quiz-next'});if(shownQuestions>12)throw Error('Quiz does not end')}
+if(shownQuestions!==12||!element('app').innerHTML.includes('m-score-big'))throw Error('Full quiz must end with a score after 12 questions');
+click({action:'quiz-end'});
+for(const file of named)if(!shipped.has(file))throw Error('Missing picture '+file);
+const offline=fs.readFileSync(__dirname+'/sw.js','utf8');for(const file of shipped)if(!offline.includes("'"+file.replace('.webp','')+"'"))throw Error('Picture not kept for offline use '+file);
+const cssPictures=[...fs.readFileSync(__dirname+'/masar-road.css','utf8').matchAll(/url\(\.\/(ui|fonts)\/([\w.-]+)\)/g)];
+for(const m of cssPictures){if(!fs.existsSync(__dirname+'/assets/'+m[1]+'/'+m[2]))throw Error('Missing style file '+m[2]);if(m[1]==='ui')named.add(m[2])}
+const unused=[...shipped].filter(f=>!named.has(f));if(unused.length)throw Error('Unused pictures: '+unused.join(', '));
+console.log('PASS 48 lessons keep every section and text, '+named.size+' pictures shipped and used, full quiz runs to its score');

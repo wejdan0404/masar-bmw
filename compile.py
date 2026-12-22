@@ -2,14 +2,15 @@ from pathlib import Path
 root=Path(__file__).parent
 assets=root/'assets'
 assets.mkdir(exist_ok=True)
-css='\n'.join((root/name).read_text(encoding='utf-8') for name in ('styles.css','learning-studio.css','bmw-theme.css'))
-scripts=['db/indexeddb.js','visuals.js','study-hub.js','traffic-signs.js','study-coach.js',
+css='\n'.join((root/name).read_text(encoding='utf-8') for name in ('styles.css','learning-studio.css','bmw-theme.css','masar-road.css'))
+scripts=['db/indexeddb.js','masar-ui.js','visuals.js','study-hub.js','traffic-signs.js','study-coach.js',
          'lesson-guides-core.js','lesson-guides-01.js','lesson-guides-02.js','lesson-guides-03.js',
          'lesson-guides-04.js','learning-studio.js','app.js']
 js='\n'.join((root/name).read_text(encoding='utf-8') for name in scripts)
 course=(root/'data/course.json').read_text(encoding='utf-8')
 standalone=(root/'index-template.html').read_text(encoding='utf-8')
-standalone=standalone.replace('/* STYLES */',css)
+# the offline copy sits beside assets/, the public stylesheet sits inside it
+standalone=standalone.replace('/* STYLES */',css.replace('url(./','url(./assets/'))
 standalone=standalone.replace('/* COURSE DATA */',course.replace('</script','<\\/script'))
 standalone=standalone.replace('/* APP CODE */',js)
 (root/'index-standalone.html').write_text(standalone,encoding='utf-8')

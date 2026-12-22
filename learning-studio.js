@@ -29,26 +29,24 @@ function lessonCheck(course,state,l){
  const q=(course.questions||[]).find(x=>x.lesson_id===l.id);if(!q)return '';
  const s=ensure(state);const answer=s.diagnostics?.[q.id];
  const has=Number.isInteger(answer?.choice),correct=answer?.choice===q.correct_option_index;
- return `<details class="studio-checkpoint" ${has?'open':''}><summary>اختبار قبلي خفيف · هل أعرف هذه الفكرة؟</summary>
+ return `<details class="m-pan m-fold studio-checkpoint" ${has?'open':''}><summary><b>اختبار قبلي: هل أعرف هذه الفكرة؟</b>${window.MasarUI.icon('down',17)}</summary>
  <div class="studio-checkpoint-body"><p>سؤال للتشخيص الشخصي فقط، ما يغيّر نتيجة اختباراتك الأساسية.</p>
  <strong>${escapeHTML(q.question)}</strong>
  <div class="studio-diagnostic-answers">${q.options.map((o,i)=>`<button type="button" data-action="studio-diagnostic" data-question="${escapeHTML(q.id)}" data-choice="${i}" ${has?'disabled':''} class="${has?(i===q.correct_option_index?'is-correct':i===answer.choice?'is-wrong':''):''}">${escapeHTML(o)}</button>`).join('')}</div>
  ${has?`<div class="studio-diagnostic-feedback" role="status"><b>${correct?'إجابة صحيحة — ممتاز':'خلينا نثبت الفكرة معًا'}</b><p>${escapeHTML(q.rationale||'ارجعي لنقاط الشرح ثم حاولي سؤالًا آخر.')}</p><a href="#reading" data-action="studio-jump" data-target="reading">راجعي شرح هذا الدرس</a></div>`:''}
  </div></details>
- <details class="studio-explain"><summary>ما فهمت؟ ابدئي بخلاصة أبسط</summary><div class="studio-checkpoint-body"><p>${escapeHTML(l.study_content?.recap||l.study_content?.goal||'')}</p><p><strong>تأكدي من هذه النقاط:</strong></p><ul>${(l.study_content?.key_points||[]).slice(0,3).map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul><p>هذه خلاصة من الدرس نفسه وليست معلومات مرورية جديدة. افتحي الشرح الموسع إذا احتجتِ أمثلة إضافية.</p></div></details>`;
+ <details class="m-pan m-fold studio-explain"><summary><b>ما فهمت؟ ابدئي بخلاصة أبسط</b>${window.MasarUI.icon('down',17)}</summary><div class="studio-checkpoint-body"><p>${escapeHTML(l.study_content?.recap||l.study_content?.goal||'')}</p><p><strong>تأكدي من هذه النقاط:</strong></p><ul>${(l.study_content?.key_points||[]).slice(0,3).map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul><p>هذه خلاصة من الدرس نفسه وليست معلومات مرورية جديدة. افتحي الشرح الموسع إذا احتجتِ أمثلة إضافية.</p></div></details>`;
+}
+/* Optional timer and warm-up panels, placed by the lesson page itself. */
+function lessonTools(course,state,lesson){
+ const expanded=openTimerForLesson===lesson.order,running=ensure(state).timer.status==='running';
+ return {
+  opener:`<button type="button" class="m-link studio-timer-opener" data-action="studio-panel-toggle" aria-expanded="${expanded}" ${expanded?'aria-controls="studio-focus-panel"':''}>${expanded?'إخفاء المؤقت':running?'عرض المؤقت الجاري':'مؤقت اختياري'}${window.MasarUI.icon('time',17)}</button>`,
+  panel:expanded?`<div class="studio-focus-panel" id="studio-focus-panel">${timerControls(state,true)}</div>`:'',
+  checks:lessonCheck(course,state,lesson)
+ };
 }
 function widgets(course,state,path){
- const n=/^\/lesson\/(\d+)$/.exec(path||'');
- if(n){
-  const lessonNumber=Number(n[1]),lesson=(course.lessons||[]).find(l=>l.order===lessonNumber);
-  if(!lesson)return '';
-  const expanded=openTimerForLesson===lessonNumber;
-  return `<section class="studio-lesson-tools" aria-label="أدوات المذاكرة الاختيارية">
-    <div class="studio-lesson-tool-head"><strong>خطوات الدرس</strong><button type="button" class="studio-timer-opener" data-action="studio-panel-toggle" aria-expanded="${expanded}" ${expanded?'aria-controls="studio-focus-panel"':''}>${expanded?'إخفاء المؤقت':(ensure(state).timer.status==='running'?'◷ عرض المؤقت الجاري':'◷ مؤقت اختياري')}</button></div>
-    <nav class="studio-step-links" aria-label="خطوات الدرس"><a href="#reading" data-action="studio-jump" data-target="reading">الشرح</a><a href="#active-recall" data-action="studio-jump" data-target="active-recall">من الذاكرة</a><a href="#lesson-videos" data-action="studio-jump" data-target="lesson-videos">المقاطع</a><a href="#practice" data-action="studio-jump" data-target="practice">اختبار</a></nav>
-    ${expanded?`<div class="studio-focus-panel" id="studio-focus-panel"><p>المؤقت اختياري ولا يوقف شرحك عند انتهاء المدة.</p>${timerControls(state,true)}</div>`:''}
-   </section>${lessonCheck(course,state,lesson)}`;
- }
  if(path==='/settings')return `<section class="card studio-settings"><h2>مساعد المذاكرة</h2><p>مؤقت التركيز اختياري؛ افتحي أي درس واختاري «مؤقت اختياري» إذا احتجتِه. لا يظهر مؤقت عند دخول الرئيسية.</p><p>البحث السريع متاح من أعلى الشاشة أو باختصار <kbd>Ctrl</kbd> + <kbd>K</kbd>.</p><p>ملفات الكتب الخاصة تُحفظ على جهازك وتحتاج نسخة احتياطية منفصلة عن تقدم المذاكرة.</p></section>`;
  return '';
 }
@@ -121,5 +119,5 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape')closeSearch();
 });
 document.addEventListener('click',e=>{if(e.target?.id==='studio-search-overlay')closeSearch();if(e.target.closest?.('.studio-result'))closeSearch()});
-window.MasarStudio={widgets,searchUI,click,tick,initialize};
+window.MasarStudio={widgets,lessonTools,searchUI,click,tick,initialize};
 })();
